@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-W4chpKYloLMePSLWORpVxnypJTx5GWLj3jr70soDYsw='; script-src 'none'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<title>IDFI EX · Market overview</title>
+<style>:root {
+  color-scheme: dark;
+  --bg:#080e18; --surface:#0e1725; --raised:#121e2e; --border:#233247;
+  --text:#ecf1f7; --sub:#a0aec1; --muted:#74859d;
+  --gold:#e3ba73; --gold-soft:#392d1d; --blue:#79a8da; --up:#48d2a1; --down:#f07883;
+  --amber:#e9b96e; --radius:14px; --mono:ui-monospace,SFMono-Regular,Consolas,monospace;
+  font-family:"Segoe UI",system-ui,-apple-system,BlinkMacSystemFont,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:22px}
+body{margin:0;background:radial-gradient(ellipse at 16% -5%,#18263b 0%,transparent 42%),var(--bg);color:var(--text);font-size:14px;line-height:1.5}
+button,select{font:inherit;color:inherit}
+button,a,select{-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+a{color:inherit;text-decoration:none}
+button{cursor:pointer;border:0;background:transparent}
+.shell{max-width:1296px;margin:0 auto;padding:0 34px}
+.topbar{border-bottom:1px solid var(--border);background:#0b1320}
+.header-row{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:72px}
+.logo{display:flex;align-items:center;gap:11px;white-space:nowrap}
+.mark{width:33px;height:33px;border:1px solid var(--gold);border-radius:9px;display:grid;place-items:center;position:relative;background:linear-gradient(135deg,#332a1d,#161d2a)}
+.mark:before{content:"";width:16px;height:16px;border:2px solid var(--gold);transform:rotate(45deg);border-radius:3px}
+.mark:after{content:"";width:5px;height:5px;background:var(--gold);position:absolute;transform:rotate(45deg)}
+.wordmark{font-size:21px;font-weight:780;letter-spacing:1px}.wordmark span{color:var(--gold)}
+nav{display:flex;gap:30px;align-items:center;color:var(--sub);font-weight:600}
+nav a{padding:24px 0;white-space:nowrap;transition:color .2s}
+nav a:hover{color:var(--gold)}
+.header-status{display:inline-flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.08em;font-weight:700;border:1px solid #55462e;background:#27241f;padding:8px 11px;border-radius:999px;color:var(--amber);white-space:nowrap}
+.dot{width:7px;height:7px;border-radius:50%;background:currentColor;flex:none}
+main.shell{padding-bottom:22px}
+@media(max-width:780px){main.shell{padding-bottom:16px}}
+.intro{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:22px}
+.eyebrow{font-size:11px;font-weight:700;letter-spacing:.17em;text-transform:uppercase;color:var(--gold);margin:0 0 6px}
+h1{font-size:clamp(27px,3.2vw,39px);letter-spacing:-.035em;font-weight:720;margin:0;line-height:1.17}
+.lede{color:var(--sub);margin:8px 0 0;font-size:14px}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:12px}
+h2{font-size:17px;letter-spacing:-.012em;margin:0;font-weight:680}
+.meta{font-size:11px;color:var(--sub)}
+.pulse{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.pulse-tile{border:1px solid var(--border);background:linear-gradient(150deg,#142133,#0e1725);border-radius:11px;text-align:left;padding:12px 13px;min-width:0;transition:background .25s,border-color .25s}
+.pulse-tile:hover{border-color:#9a7948;background:#192334}
+.symbol-row{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.coin{width:27px;height:27px;display:grid;place-items:center;flex:none;border-radius:50%;font-size:11px;font-weight:800;color:#f0f4f8;background:#31425b;letter-spacing:-.04em}
+.coin.btc{color:#ffcf91;background:#543b27}.coin.eth{color:#c2c9ff;background:#333e67}.coin.bnb{color:#ffdc7b;background:#554527}.coin.sol{color:#a8f0d5;background:#254c47}.coin.idoll{color:#f5d696;background:#473b29}
+.coin.usdt{color:#9be7ce;background:#1e493f}
+.symbol{font-weight:680;letter-spacing:-.01em;white-space:nowrap}.quote{color:var(--muted);font-size:11px;font-weight:500}
+.infrastructure{display:flex;justify-content:space-between;align-items:center;gap:20px;border:1px solid var(--border);background:linear-gradient(100deg,#152235,#0e1725);border-radius:12px;padding:19px 20px}
+.infrastructure h2{margin-bottom:5px}.infrastructure p{font-size:12px;color:var(--sub);margin:0;max-width:690px}
+.infra-status{display:flex;gap:8px;align-items:center;color:var(--amber);white-space:nowrap;font-size:12px;font-weight:650}
+footer{border-top:1px solid var(--border);padding:17px 0;color:var(--sub);font-size:11px}
+.footer-row{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+.intro{padding:38px 0 28px;margin:0}
+.header-status{font-size:12px;letter-spacing:0;font-weight:600}
+.lede{max-width:600px;font-size:15px}
+.markets{position:relative}
+h2{font-size:18px}
+.choice{position:absolute;width:1px;height:1px;opacity:0;margin:0;top:0}
+.pulse-tile{cursor:pointer;padding:16px 15px}
+.symbol-row{margin:0;gap:9px}
+.quote{color:var(--sub);font-size:12px}
+.coin{width:29px;height:29px;font-size:13px}
+.symbol{font-size:15px}
+.pulse{gap:12px;margin-bottom:23px}
+.pair-name{display:block;color:var(--sub);font-size:12px;margin:12px 0 0}
+.section-head{margin-bottom:15px}
+.meta{color:var(--sub);font-size:13px}
+.detail{border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;background:var(--surface);margin:0 0 20px}
+.detail-head{padding:21px 24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--border)}
+.detail-head h2{font-size:21px;letter-spacing:-.025em}
+.detail-head small{font-size:13px;color:var(--sub);font-weight:500;display:inline-block;margin-left:10px}
+.detail-head .pair{display:none}
+.detail-head .status{color:var(--amber);font-size:13px;display:flex;gap:8px;align-items:center}
+.board{display:grid;grid-template-columns:1.6fr 1fr 1fr}
+.panel{padding:21px 24px;min-width:0;display:flex;flex-direction:column}
+.panel+.panel{border-left:1px solid var(--border)}
+h3{font-size:15px;margin:0;font-weight:650}
+.grid{min-height:148px;display:grid;place-items:center;text-align:center;color:var(--sub);font-size:13px;flex:1;margin-top:18px}
+.chart .grid{background:linear-gradient(#25344a55 1px,transparent 1px),linear-gradient(90deg,#25344a55 1px,transparent 1px);background-size:100% 37px,12.5% 100%;border-block:1px solid #25344a55}
+.chart .grid span{padding:8px 14px;border-radius:8px;background:#101b2a;border:1px solid var(--border)}
+.cols{display:flex;justify-content:space-between;gap:10px;font-size:12px;color:var(--sub);padding:15px 0 10px;border-bottom:1px solid var(--border)}
+.cols+.grid{min-height:100px;margin-top:0}
+.infrastructure{padding:22px 24px;border-radius:var(--radius)}
+.infrastructure p{max-width:880px;font-size:14px;line-height:1.65}
+footer{margin-top:26px;font-size:12px}
+footer a:hover{color:var(--gold)}
+@media(max-width:1110px){.pulse{grid-template-columns:repeat(3,1fr)}.board{grid-template-columns:1.3fr 1fr 1fr}.panel{padding:18px}}
+@media(max-width:850px){.shell{padding-inline:22px}.board{grid-template-columns:1fr 1fr}.chart{grid-column:1/-1;border-bottom:1px solid var(--border)}.panel:nth-child(2){border-left:0}.header-row{gap:18px}nav{gap:18px}.intro{padding-top:30px}}
+@media(max-width:650px){.shell{padding-inline:16px}.header-row{flex-wrap:wrap;gap:0;padding-top:14px}.header-status{font-size:11px}.logo{gap:8px}.wordmark{font-size:19px}.mark{width:29px;height:29px}nav{order:3;width:100%;justify-content:space-between;gap:10px;font-size:13px}nav a{padding:15px 0}.intro{padding:26px 0 20px}.lede{font-size:14px}.pulse{grid-template-columns:repeat(2,1fr);gap:9px;margin-bottom:16px}.pulse-tile{padding:13px 10px}.symbol-row{gap:6px}.coin{width:24px;height:24px;font-size:11px}.symbol{font-size:14px}.pair-name{margin-top:8px;font-size:12px}.detail-head,.infrastructure{padding:17px}.detail-head{gap:6px}.detail-head small{margin-left:6px}.board{grid-template-columns:1fr}.panel+.panel{border-left:none;border-bottom:1px solid var(--border)}.panel:last-child{border-bottom:0}.chart .grid{min-height:112px}.cols+.grid{min-height:68px}.meta{font-size:12px}.footer-row{gap:10px}.infrastructure p{font-size:13px}.detail-head h2{font-size:19px}}
+@media(max-width:360px){.shell{padding-inline:12px}.quote{font-size:11px}.pulse-tile{padding:10px 8px}.symbol-row{gap:5px}.header-status{padding:7px 9px}.wordmark{font-size:17px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pulse-tile{transition:none}}
+#btc:checked~.pulse label[for=btc]{border-color:var(--gold);background:linear-gradient(120deg,#2c2a26,#192334);box-shadow:inset 0 0 0 1px #e3ba7340}
+#btc:focus-visible~.pulse label[for=btc]{outline:2px solid var(--gold);outline-offset:3px}
+#btc:checked~.detail .pair.btc{display:inline}
+#eth:checked~.pulse label[for=eth]{border-color:var(--gold);background:linear-gradient(120deg,#2c2a26,#192334);box-shadow:inset 0 0 0 1px #e3ba7340}
+#eth:focus-visible~.pulse label[for=eth]{outline:2px solid var(--gold);outline-offset:3px}
+#eth:checked~.detail .pair.eth{display:inline}
+#bnb:checked~.pulse label[for=bnb]{border-color:var(--gold);background:linear-gradient(120deg,#2c2a26,#192334);box-shadow:inset 0 0 0 1px #e3ba7340}
+#bnb:focus-visible~.pulse label[for=bnb]{outline:2px solid var(--gold);outline-offset:3px}
+#bnb:checked~.detail .pair.bnb{display:inline}
+#sol:checked~.pulse label[for=sol]{border-color:var(--gold);background:linear-gradient(120deg,#2c2a26,#192334);box-shadow:inset 0 0 0 1px #e3ba7340}
+#sol:focus-visible~.pulse label[for=sol]{outline:2px solid var(--gold);outline-offset:3px}
+#sol:checked~.detail .pair.sol{display:inline}
+#idoll:checked~.pulse label[for=idoll]{border-color:var(--gold);background:linear-gradient(120deg,#2c2a26,#192334);box-shadow:inset 0 0 0 1px #e3ba7340}
+#idoll:focus-visible~.pulse label[for=idoll]{outline:2px solid var(--gold);outline-offset:3px}
+#idoll:checked~.detail .pair.idoll{display:inline}
+#usdt:checked~.pulse label[for=usdt]{border-color:var(--gold);background:linear-gradient(120deg,#2c2a26,#192334);box-shadow:inset 0 0 0 1px #e3ba7340}
+#usdt:focus-visible~.pulse label[for=usdt]{outline:2px solid var(--gold);outline-offset:3px}
+#usdt:checked~.detail .pair.usdt{display:inline}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="shell header-row">
+    <a class="logo" href="#overview" aria-label="IDFI EX overview"><span class="mark" aria-hidden="true"></span><span class="wordmark">IDFI <span>EX</span></span></a>
+    <nav aria-label="Main navigation"><a href="#markets">Markets</a><a href="#market-view">Market view</a><a href="#about">About IDFI EX</a></nav>
+    <span class="header-status"><span class="dot"></span>Market data pending</span>
+  </div>
+</header>
+<main class="shell" id="overview">
+  <div class="intro"><div><p class="eyebrow">Independent Digital Finance</p><h1>Market overview</h1><p class="lede">Select a planned market to check data availability.</p></div></div>
+  <section id="markets" class="markets" aria-labelledby="pulse-heading">
+    <div class="section-head"><h2 id="pulse-heading">Market Pulse</h2><span class="meta">Planned markets</span></div>
+    <div role="radiogroup" aria-labelledby="pulse-heading">
+    <input class="choice" type="radio" name="pair" id="btc" checked>
+<input class="choice" type="radio" name="pair" id="eth">
+<input class="choice" type="radio" name="pair" id="bnb">
+<input class="choice" type="radio" name="pair" id="sol">
+<input class="choice" type="radio" name="pair" id="idoll">
+<input class="choice" type="radio" name="pair" id="usdt">
+    <div class="pulse">
+    <label class="pulse-tile" for="btc"><span class="symbol-row"><span class="coin btc" aria-hidden="true">B</span><span class="symbol">BTC<span class="quote"> / USDT</span></span></span><span class="pair-name">Bitcoin</span></label>
+<label class="pulse-tile" for="eth"><span class="symbol-row"><span class="coin eth" aria-hidden="true">E</span><span class="symbol">ETH<span class="quote"> / USDT</span></span></span><span class="pair-name">Ethereum</span></label>
+<label class="pulse-tile" for="bnb"><span class="symbol-row"><span class="coin bnb" aria-hidden="true">B</span><span class="symbol">BNB<span class="quote"> / USDT</span></span></span><span class="pair-name">BNB</span></label>
+<label class="pulse-tile" for="sol"><span class="symbol-row"><span class="coin sol" aria-hidden="true">S</span><span class="symbol">SOL<span class="quote"> / USDT</span></span></span><span class="pair-name">Solana</span></label>
+<label class="pulse-tile" for="idoll"><span class="symbol-row"><span class="coin idoll" aria-hidden="true">I</span><span class="symbol">IDOLL<span class="quote"> / USDT</span></span></span><span class="pair-name">Independent Dollar</span></label>
+<label class="pulse-tile" for="usdt"><span class="symbol-row"><span class="coin usdt" aria-hidden="true">U</span><span class="symbol">USDT<span class="quote"> / USDC</span></span></span><span class="pair-name">Tether USD</span></label>
+    </div>
+    <section class="detail" id="market-view" aria-labelledby="pair-title">
+      <header class="detail-head"><h2 id="pair-title"><span class="pair btc">BTC/USDT<small>Bitcoin</small></span><span class="pair eth">ETH/USDT<small>Ethereum</small></span><span class="pair bnb">BNB/USDT<small>BNB</small></span><span class="pair sol">SOL/USDT<small>Solana</small></span><span class="pair idoll">IDOLL/USDT<small>Independent Dollar</small></span><span class="pair usdt">USDT/USDC<small>Tether USD</small></span></h2><span class="status"><span class="dot"></span>Awaiting verified data</span></header>
+      <div class="board">
+        <article class="panel chart"><h3>Price chart</h3><div class="grid"><span>Price history unavailable</span></div></article>
+        <article class="panel"><h3>Order book</h3><div class="cols"><span>Price</span><span>Quantity</span></div><div class="grid">Order book unavailable</div></article>
+        <article class="panel"><h3>Recent trades</h3><div class="cols"><span>Time (UTC)</span><span>Price</span><span>Quantity</span></div><div class="grid">Trade history unavailable</div></article>
+      </div>
+    </section>
+    </div>
+  </section>
+  <section class="infrastructure" id="about"><div><h2>About IDFI EX</h2><p>IDFI EX is an internal exchange operated by Independent Digital Finance. This page is for market observation only. Visitors cannot open accounts or place orders here.</p></div></section>
+</main>
+<footer><div class="shell footer-row"><span>IDFI EX · Independent Digital Finance</span><a href="#overview">Back to top ↑</a></div></footer>
+</body>
+</html>
